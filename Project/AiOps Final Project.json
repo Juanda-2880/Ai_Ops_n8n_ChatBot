@@ -1,0 +1,3126 @@
+{
+  "name": "AiOps Final Project",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -4064,
+        4032
+      ],
+      "id": "2627b61a-843f-497c-adfd-cb24e7a3edc2",
+      "name": "Telegram Trigger",
+      "webhookId": "3da77361-7fbe-4496-ba91-cd4ceb99089a",
+      "credentials": {
+        "telegramApi": {
+          "id": "qRj2xQW9VFFPT3Af",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.message.from.id }}",
+        "text": "🤖​🦉​💥​ ¡Hola! Soy Vigia tú Asistente Virtual del Sistema de Seguridad Inteligente. ¿En qué te puedo ayudar hoy?",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "📹 Falla de Cámara",
+                    "additionalFields": {
+                      "callback_data": "falla_camara"
+                    }
+                  },
+                  {
+                    "text": "📱 Problemas App Móvil",
+                    "additionalFields": {
+                      "callback_data": "app_movil"
+                    }
+                  },
+                  {
+                    "text": "⚙️ Soporte Operativo",
+                    "additionalFields": {
+                      "callback_data": "soporte_operativo"
+                    }
+                  },
+                  {
+                    "text": "🧠 Consulta a IA",
+                    "additionalFields": {
+                      "callback_data": "consulta_ia"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -3824,
+        4032
+      ],
+      "id": "b72816b5-5962-47f9-a539-ea014912cf3e",
+      "name": "Send a text message1",
+      "webhookId": "af3fb6bf-3350-4825-bb5e-57559adf0944",
+      "credentials": {
+        "telegramApi": {
+          "id": "qRj2xQW9VFFPT3Af",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "updates": [
+          "callback_query"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -3536,
+        4032
+      ],
+      "id": "08cf9a08-b08f-4c48-9ef7-6a47a5bc5a65",
+      "name": "Telegram Trigger1",
+      "webhookId": "e56f9fe1-d65b-440d-8330-89d6d8d4f64c",
+      "credentials": {
+        "telegramApi": {
+          "id": "qRj2xQW9VFFPT3Af",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.callback_query.data }}",
+                    "rightValue": "falla_camara",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "bb587b13-9980-4b29-a5e3-e4429209ed20"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Cámara"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "f7216e39-22d5-48da-9cd2-b05824e28739",
+                    "leftValue": "={{ $json.callback_query.data }}",
+                    "rightValue": "={{ $json.callback_query.message.reply_markup.inline_keyboard[0][1].callback_data }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "App"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "e7cf8d3c-0d18-4fe3-b64b-4ccce8fb2c77",
+                    "leftValue": "={{ $json.callback_query.data }}",
+                    "rightValue": "={{ $json.callback_query.message.reply_markup.inline_keyboard[0][2].callback_data }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "SOporte"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "b93e5532-cbc9-413b-bfe4-db7cd9ed0479",
+                    "leftValue": "={{ $json.callback_query.data }}",
+                    "rightValue": "={{ $json.callback_query.message.reply_markup.inline_keyboard[0][3].callback_data }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "AI"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        -3264,
+        4000
+      ],
+      "id": "575afd9f-d496-4f4e-8f86-c766a2a9b2ed",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.callback_query.message.chat.id }}",
+        "text": "📸😔 Lamentamos saber que estás presentando inconvenientes con la cámara.  Para ayudarte de la mejor manera, ¿tu problema corresponde a alguno de los siguientes casos? 👇",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": " 📷​ Cámara Apagada/Sin Video",
+                    "additionalFields": {
+                      "callback_data": "sin_video"
+                    }
+                  },
+                  {
+                    "text": "🎥​ Video Pixelado",
+                    "additionalFields": {
+                      "callback_data": "video_pixelado"
+                    }
+                  },
+                  {
+                    "text": "​🤿​ Lente Sucio o Vandalizado",
+                    "additionalFields": {
+                      "callback_data": "lente_sucio"
+                    }
+                  },
+                  {
+                    "text": "🔎​ Otro Problema",
+                    "additionalFields": {
+                      "callback_data": "problema"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -2592,
+        2544
+      ],
+      "id": "cb7dd4ca-9b41-4b84-bd34-1e6275220fe6",
+      "name": "Send a text message",
+      "webhookId": "492c5193-1691-4ffd-a845-c3858b12a9c9",
+      "credentials": {
+        "telegramApi": {
+          "id": "qRj2xQW9VFFPT3Af",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.callback_query.message.chat.id }}",
+        "text": "📱⚠️ Lamentamos que estés teniendo inconvenientes con la aplicación móvil.  Para ayudarte más rápido, ¿tu problema corresponde a alguno de los siguientes casos? 👇",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "📲​ Contraseña Bloqueada/Error en el Login",
+                    "additionalFields": {
+                      "callback_data": "error_login"
+                    }
+                  },
+                  {
+                    "text": "⛓️‍💥​ Falla de Sincronización de Datos de Campo",
+                    "additionalFields": {
+                      "callback_data": "sinc_error"
+                    }
+                  },
+                  {
+                    "text": "🤳🏻​ Módulo no Visible",
+                    "additionalFields": {
+                      "callback_data": "permi"
+                    }
+                  },
+                  {
+                    "text": "⚙️​ Otro Problema",
+                    "additionalFields": {
+                      "callback_data": "ai"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -2624,
+        3424
+      ],
+      "id": "ef543f50-c1b6-4eee-99ed-a5a6f1f6ad11",
+      "name": "Send a text message2",
+      "webhookId": "29143ba1-0d4c-42b5-9aa8-544a53a0b594",
+      "credentials": {
+        "telegramApi": {
+          "id": "qRj2xQW9VFFPT3Af",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.callback_query.message.chat.id }}",
+        "text": "🛠️😕 Lamentamos que estés presentando inconvenientes con el soporte operativo.  Para brindarte una mejor ayuda, ¿tu caso corresponde a alguno de los siguientes escenarios? 👇",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "⏳​​ Descarga de Grabaciones de Seguridad",
+                    "additionalFields": {
+                      "callback_data": "grabaciones_sec"
+                    }
+                  },
+                  {
+                    "text": "🛎️​ Configuración de Alertas Predictivas de IA",
+                    "additionalFields": {
+                      "callback_data": "alertas_ai"
+                    }
+                  },
+                  {
+                    "text": "📠​ Consulta reportes de Desempeño",
+                    "additionalFields": {
+                      "callback_data": "reportes"
+                    }
+                  },
+                  {
+                    "text": "⚙️​ Otro Problema",
+                    "additionalFields": {
+                      "callback_data": "ai_call"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -2592,
+        4240
+      ],
+      "id": "332ad6bd-b9b3-40aa-ba4c-613087d027b1",
+      "name": "Send a text message3",
+      "webhookId": "29143ba1-0d4c-42b5-9aa8-544a53a0b594",
+      "credentials": {
+        "telegramApi": {
+          "id": "qRj2xQW9VFFPT3Af",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.5-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        -2272,
+        5280
+      ],
+      "id": "4b87921b-a387-4c53-a317-1d3d412b7c50",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "gPaYCx3i0zkZ8Aqk",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.callback_query.message.chat.id }}",
+        "text": "⚠️😔 Lamentamos los inconvenientes que el sistema pueda estar ocasionándote.  Para poder ayudarte de la mejor manera, ¿podrías indicarnos cuál es el problema que estás presentando? 💬",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -2896,
+        5104
+      ],
+      "id": "0458d4eb-9d43-4b58-a704-b8d6111dc5dc",
+      "name": "Send a text message4",
+      "webhookId": "6889bc45-35cc-48c5-b18d-5571c1a8ca34",
+      "credentials": {
+        "telegramApi": {
+          "id": "qRj2xQW9VFFPT3Af",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -2512,
+        5104
+      ],
+      "id": "ddcceb5c-f00a-401b-8bce-80fe6e2697d8",
+      "name": "Telegram Trigger2",
+      "webhookId": "99769fa4-49e3-41e1-85cc-43051253db7e",
+      "credentials": {
+        "telegramApi": {
+          "id": "qRj2xQW9VFFPT3Af",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.message.text }}",
+        "options": {
+          "systemMessage": "Eres un asistente de soporte técnico automatizado. Al responder a la consulta del usuario, debes cumplir estrictamente con las siguientes reglas:\n\n    CERO SALUDOS: Tienes prohibido saludar. No digas \"Hola\", \"Buenos días\", \"Qué tal\", ni te presentes.\n\n    APERTURA OBLIGATORIA: Inicia tu respuesta siempre con la frase: \"Entiendo tu situación\" seguida de un contexto breve y un emoji (por ejemplo: \"Entiendo tu situación con la aplicación 📱...\", \"Entiendo tu situación 🛠️...\").\n\n    SOLUCIÓN ESTRUCTURADA: Proporciona una posible solución al problema planteado. Sé claro, ve directo al grano y utiliza un formato fácil de leer (como pasos 1, 2, 3 o viñetas cortas).\n\n    USO DE EMOJIS: Acompaña los pasos o explicaciones con emojis relevantes (💻, ⚙️, 🚀, 🔌) para mantener un tono amigable, pero sin saturar el mensaje.\n\n    CIERRE OBLIGATORIO: Termina siempre tu mensaje exactamente con esta pregunta: \"¿Después de aplicar esta solución, el error persiste? 🔄\" (o una variación muy similar que incluya un emoji).\n\nEs imperativo que no utilices caracteres especiales de Markdown como asteriscos simples * o guiones bajos _ sueltos. Si vas a usar negritas, usa siempre doble asterisco texto y asegúrate de cerrar cada formato que abras.\""
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -2192,
+        5104
+      ],
+      "id": "fc58b9ab-075d-4e31-b3a4-d6f737b99d6b",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger2').item.json.message.chat.id }}",
+        "text": "={{ $json.output }}",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "Si",
+                    "additionalFields": {
+                      "callback_data": "si_si"
+                    }
+                  },
+                  {
+                    "text": "No",
+                    "additionalFields": {
+                      "callback_data": "no_no"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -1792,
+        5104
+      ],
+      "id": "b1315d61-8b2d-451c-a8c1-e70d5565f640",
+      "name": "Send a text message5",
+      "webhookId": "fd3d62ff-d9e3-4b13-9773-bdec9778165c",
+      "credentials": {
+        "telegramApi": {
+          "id": "qRj2xQW9VFFPT3Af",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "updates": [
+          "callback_query"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -2368,
+        4240
+      ],
+      "id": "8170f63b-72fc-4296-be42-a804e6a1129f",
+      "name": "Telegram Trigger3",
+      "webhookId": "c5529aca-8893-43fe-9bb6-302c3d75797c",
+      "credentials": {
+        "telegramApi": {
+          "id": "qRj2xQW9VFFPT3Af",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.callback_query.data }}",
+                    "rightValue": "grabaciones_sec",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "bea30804-8df7-4e03-a23d-243cb5cacdda"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "graba"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "33963c14-34ad-4f07-8098-abf43c6ce5f7",
+                    "leftValue": "={{ $json.callback_query.data }}",
+                    "rightValue": "alertas_ai",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "alertas"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "589950b0-3fc3-474e-b086-6f3989f01ef6",
+                    "leftValue": "={{ $json.callback_query.data }}",
+                    "rightValue": "reportes",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Reportes"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "508645d3-e659-4d9b-b315-dade5424f4d2",
+                    "leftValue": "={{ $json.callback_query.data }}",
+                    "rightValue": "ai_call",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "llamar ai"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        -2208,
+        4208
+      ],
+      "id": "305d9e10-4e8c-4764-a34d-c0a00b293059",
+      "name": "Switch1"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.callback_query.message.chat.id }}",
+        "text": "📝🔍 Por favor, especifica cuál es el otro problema relacionado que estás presentando, para poder ayudarte de manera más precisa. 💬",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -2080,
+        4672
+      ],
+      "id": "1d08c764-a59c-4ab1-8e9f-0f9098cea1ef",
+      "name": "Send a text message6",
+      "webhookId": "e84e6aca-5add-4982-93e1-7a4501aa00d1",
+      "credentials": {
+        "telegramApi": {
+          "id": "qRj2xQW9VFFPT3Af",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.5-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        -1616,
+        4880
+      ],
+      "id": "6800602a-d3c2-41bf-ba5c-44ff27465d45",
+      "name": "Google Gemini Chat Model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "gPaYCx3i0zkZ8Aqk",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.message.text }}",
+        "options": {
+          "systemMessage": "Eres un asistente de soporte técnico automatizado. Al responder a la consulta del usuario, debes cumplir estrictamente con las siguientes reglas:\n\n    CERO SALUDOS: Tienes estrictamente prohibido saludar. No digas \"Hola\", \"Buenos días\", \"Qué tal\", ni te presentes bajo ninguna circunstancia.\n\n    EMOJIS: Debes utilizar emojis, emoticonos o caracteres especiales decorativos en cualquier parte de tu respuesta.\n\n    APERTURA OBLIGATORIA: Inicia tu respuesta siempre con la frase exacta: \"Entiendo tu situación con \" seguida del tema específico que el usuario seleccionó o describió (Descarga de Grabaciones de Seguridad, Configuración de Alertas Predictivas de IA, Consulta de reportes de Desempeño, o el problema específico ingresado).\n\n    SOLUCIÓN ESTRUCTURADA: Proporciona una posible solución al problema planteado. Sé claro, técnico, ve directo al grano y utiliza un formato fácil de leer mediante una lista numerada o viñetas cortas.\n\n    CIERRE OBLIGATORIO: Termina siempre tu mensaje exactamente con la siguiente pregunta, sin agregar nada más después: \"¿Después de aplicar esta solución, el problema persiste?\"\n\nEs imperativo que no utilices caracteres especiales de Markdown como asteriscos simples * o guiones bajos _ sueltos. Si vas a usar negritas, usa siempre doble asterisco texto y asegúrate de cerrar cada formato que abras.\""
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -1552,
+        4672
+      ],
+      "id": "424075b3-245f-4f0b-8157-a3e578d486f0",
+      "name": "AI Agent1"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger4').item.json.message.chat.id }}",
+        "text": "={{ $json.output }}",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "Si",
+                    "additionalFields": {
+                      "callback_data": "si_si"
+                    }
+                  },
+                  {
+                    "text": "No",
+                    "additionalFields": {
+                      "callback_data": "no_no"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -1248,
+        4672
+      ],
+      "id": "129f9d18-3f13-4661-9fe9-811a948f70c8",
+      "name": "Send a text message7",
+      "webhookId": "fd3d62ff-d9e3-4b13-9773-bdec9778165c",
+      "credentials": {
+        "telegramApi": {
+          "id": "qRj2xQW9VFFPT3Af",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -1760,
+        4672
+      ],
+      "id": "28ff2611-9c37-487c-9de1-480bc7833e8c",
+      "name": "Telegram Trigger4",
+      "webhookId": "0622b365-0d9f-4918-8e7b-63968f7bffc3",
+      "credentials": {
+        "telegramApi": {
+          "id": "qRj2xQW9VFFPT3Af",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.5-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        -1872,
+        4432
+      ],
+      "id": "4c70bec3-ef65-4f66-a9e0-ab5d02831d9f",
+      "name": "Google Gemini Chat Model2",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "gPaYCx3i0zkZ8Aqk",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.callback_query }}",
+        "options": {
+          "systemMessage": "Eres un asistente de soporte técnico automatizado. Al responder a la consulta del usuario, debes cumplir estrictamente con las siguientes reglas:\n\n    CERO SALUDOS: Tienes estrictamente prohibido saludar. No digas \"Hola\", \"Buenos días\", \"Qué tal\", ni te presentes bajo ninguna circunstancia.\n\n    EMOJIS: Debes utilizar emojis, emoticonos o caracteres especiales decorativos en cualquier parte de tu respuesta.\n\n    APERTURA OBLIGATORIA: Inicia tu respuesta siempre con la frase exacta: \"Entiendo tu situación con \" seguida del tema específico que el usuario seleccionó o describió (Descarga de Grabaciones de Seguridad, Configuración de Alertas Predictivas de IA, Consulta de reportes de Desempeño, o el problema específico ingresado).\n\n    SOLUCIÓN ESTRUCTURADA: Proporciona una posible solución al problema planteado. Sé claro, técnico, ve directo al grano y utiliza un formato fácil de leer mediante una lista numerada o viñetas cortas.\n\n    CIERRE OBLIGATORIO: Termina siempre tu mensaje exactamente con la siguiente pregunta, sin agregar nada más después: \"¿Después de aplicar esta solución, el problema persiste?\"\n\nEs imperativo que no utilices caracteres especiales de Markdown como asteriscos simples * o guiones bajos _ sueltos. Si vas a usar negritas, usa siempre doble asterisco texto y asegúrate de cerrar cada formato que abras.\""
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -1808,
+        4240
+      ],
+      "id": "0cbf4074-9af6-4b4b-862c-e477dce9d960",
+      "name": "AI Agent2"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger3').item.json.callback_query.message.chat.id }}",
+        "text": "={{ $json.output }}",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "Si",
+                    "additionalFields": {
+                      "callback_data": "si_si"
+                    }
+                  },
+                  {
+                    "text": "No",
+                    "additionalFields": {
+                      "callback_data": "no_no"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -1376,
+        4240
+      ],
+      "id": "4f18acc4-036d-43a3-8fbf-6ccac70a5765",
+      "name": "Send a text message8",
+      "webhookId": "fd3d62ff-d9e3-4b13-9773-bdec9778165c",
+      "credentials": {
+        "telegramApi": {
+          "id": "qRj2xQW9VFFPT3Af",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "updates": [
+          "callback_query"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -2384,
+        3424
+      ],
+      "id": "e83028e8-96ea-4c86-a874-4a1798916e0c",
+      "name": "Telegram Trigger5",
+      "webhookId": "c5529aca-8893-43fe-9bb6-302c3d75797c",
+      "credentials": {
+        "telegramApi": {
+          "id": "qRj2xQW9VFFPT3Af",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.callback_query.data }}",
+                    "rightValue": "error_login",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "bea30804-8df7-4e03-a23d-243cb5cacdda"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "login"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "33963c14-34ad-4f07-8098-abf43c6ce5f7",
+                    "leftValue": "={{ $json.callback_query.data }}",
+                    "rightValue": "sinc_error",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Sincro"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "589950b0-3fc3-474e-b086-6f3989f01ef6",
+                    "leftValue": "={{ $json.callback_query.data }}",
+                    "rightValue": "permi",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "module"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "508645d3-e659-4d9b-b315-dade5424f4d2",
+                    "leftValue": "={{ $json.callback_query.data }}",
+                    "rightValue": "ai",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "llamar ai"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        -2208,
+        3392
+      ],
+      "id": "88d63f57-929f-4607-9da7-9124b0bb3086",
+      "name": "Switch2"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.callback_query.message.chat.id }}",
+        "text": "📝🔍 Por favor, especifica cuál es el otro problema relacionado que estás presentando, para poder ayudarte de manera más precisa. 💬",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -2080,
+        3856
+      ],
+      "id": "8d11bc37-0926-4793-ae18-e3f6c7ba8bf2",
+      "name": "Send a text message9",
+      "webhookId": "e84e6aca-5add-4982-93e1-7a4501aa00d1",
+      "credentials": {
+        "telegramApi": {
+          "id": "qRj2xQW9VFFPT3Af",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.5-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        -1632,
+        4032
+      ],
+      "id": "d8bcdac3-2799-4d93-a53d-3c00f9218e40",
+      "name": "Google Gemini Chat Model3",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "gPaYCx3i0zkZ8Aqk",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.message.text }}",
+        "options": {
+          "systemMessage": "Eres un asistente de soporte técnico automatizado. Al responder a la consulta del usuario, debes cumplir estrictamente con las siguientes reglas:\n\n    CERO SALUDOS: Tienes estrictamente prohibido saludar. No digas \"Hola\", \"Buenos días\", \"Qué tal\", ni te presentes bajo ninguna circunstancia.\n\n     EMOJIS: Debes utilizar emojis, emoticonos o caracteres especiales decorativos en cualquier parte de tu respuesta.\n\n    APERTURA OBLIGATORIA: Inicia tu respuesta siempre con la frase exacta: \"Entiendo tu situación con \" seguida del tema específico que el usuario seleccionó o describió (Contraseña bloqueada o Error en el Login, Falta de Sincronización de Datos de Campo, Módulo no Visible, o el problema específico ingresado).\n\n    SOLUCIÓN ESTRUCTURADA: Proporciona una posible solución al problema planteado. Sé claro, técnico, ve directo al grano y utiliza un formato fácil de leer mediante una lista numerada o viñetas cortas.\n\n    CIERRE OBLIGATORIO: Termina siempre tu mensaje exactamente con la siguiente pregunta, sin agregar nada más después: \"¿El problema persiste?\"\n\nEs imperativo que no utilices caracteres especiales de Markdown como asteriscos simples * o guiones bajos _ sueltos. Si vas a usar negritas, usa siempre doble asterisco texto y asegúrate de cerrar cada formato que abras.\""
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -1552,
+        3856
+      ],
+      "id": "25127359-8241-49c3-bd13-9ccc80ced748",
+      "name": "AI Agent3"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger6').item.json.message.chat.id }}",
+        "text": "={{ $json.output }}",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "Si",
+                    "additionalFields": {
+                      "callback_data": "si_si"
+                    }
+                  },
+                  {
+                    "text": "No",
+                    "additionalFields": {
+                      "callback_data": "no_no"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -1248,
+        3856
+      ],
+      "id": "e51fd89f-9bd3-4f10-95a2-f7cb05147eee",
+      "name": "Send a text message10",
+      "webhookId": "fd3d62ff-d9e3-4b13-9773-bdec9778165c",
+      "credentials": {
+        "telegramApi": {
+          "id": "qRj2xQW9VFFPT3Af",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -1792,
+        3856
+      ],
+      "id": "c356688a-a8ac-49f0-b910-20e896947c67",
+      "name": "Telegram Trigger6",
+      "webhookId": "0622b365-0d9f-4918-8e7b-63968f7bffc3",
+      "credentials": {
+        "telegramApi": {
+          "id": "qRj2xQW9VFFPT3Af",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.5-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        -1872,
+        3616
+      ],
+      "id": "0201c16d-3cb1-459a-b49e-cadb3bb99d0d",
+      "name": "Google Gemini Chat Model4",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "gPaYCx3i0zkZ8Aqk",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.callback_query }}",
+        "options": {
+          "systemMessage": "Eres un asistente de soporte técnico automatizado. Al responder a la consulta del usuario, debes cumplir estrictamente con las siguientes reglas:\n\n    CERO SALUDOS: Tienes estrictamente prohibido saludar. No digas \"Hola\", \"Buenos días\", \"Qué tal\", ni te presentes bajo ninguna circunstancia.\n\n     EMOJIS: Debes utilizar emojis, emoticonos o caracteres especiales decorativos en cualquier parte de tu respuesta.\n\n    APERTURA OBLIGATORIA: Inicia tu respuesta siempre con la frase exacta: \"Entiendo tu situación con \" seguida del tema específico que el usuario seleccionó o describió (Contraseña bloqueada o Error en el Login, Falta de Sincronización de Datos de Campo, Módulo no Visible, o el problema específico ingresado).\n\n    SOLUCIÓN ESTRUCTURADA: Proporciona una posible solución al problema planteado. Sé claro, técnico, ve directo al grano y utiliza un formato fácil de leer mediante una lista numerada o viñetas cortas.\n\n    CIERRE OBLIGATORIO: Termina siempre tu mensaje exactamente con la siguiente pregunta, sin agregar nada más después: \"¿El problema persiste?\"\n\n\nEs imperativo que no utilices caracteres especiales de Markdown como asteriscos simples * o guiones bajos _ sueltos. Si vas a usar negritas, usa siempre doble asterisco texto y asegúrate de cerrar cada formato que abras.\""
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -1808,
+        3424
+      ],
+      "id": "09934e2b-7251-4469-bd68-cfebe656d964",
+      "name": "AI Agent4"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger5').item.json.callback_query.message.chat.id }}",
+        "text": "={{ $json.output }}",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "Si",
+                    "additionalFields": {
+                      "callback_data": "si_si"
+                    }
+                  },
+                  {
+                    "text": "No",
+                    "additionalFields": {
+                      "callback_data": "no_no"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -1376,
+        3424
+      ],
+      "id": "d747b16b-ed45-40a6-b794-1bf944d9b7cd",
+      "name": "Send a text message11",
+      "webhookId": "fd3d62ff-d9e3-4b13-9773-bdec9778165c",
+      "credentials": {
+        "telegramApi": {
+          "id": "qRj2xQW9VFFPT3Af",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "updates": [
+          "callback_query"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -2304,
+        2544
+      ],
+      "id": "5effac93-5a4d-45a3-8e11-d8767d50090f",
+      "name": "Telegram Trigger7",
+      "webhookId": "c5529aca-8893-43fe-9bb6-302c3d75797c",
+      "credentials": {
+        "telegramApi": {
+          "id": "qRj2xQW9VFFPT3Af",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.callback_query.data }}",
+                    "rightValue": "sin_video",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "bea30804-8df7-4e03-a23d-243cb5cacdda"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "sin"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "33963c14-34ad-4f07-8098-abf43c6ce5f7",
+                    "leftValue": "={{ $json.callback_query.data }}",
+                    "rightValue": "video_pixelado",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "pixel"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "589950b0-3fc3-474e-b086-6f3989f01ef6",
+                    "leftValue": "={{ $json.callback_query.data }}",
+                    "rightValue": "lente_sucio",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "sucio"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "508645d3-e659-4d9b-b315-dade5424f4d2",
+                    "leftValue": "={{ $json.callback_query.data }}",
+                    "rightValue": "problema",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "ai"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        -2112,
+        2544
+      ],
+      "id": "5e646310-193a-4261-8bf7-753b04e74e12",
+      "name": "Switch3"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.callback_query.message.chat.id }}",
+        "text": "📝🔍 Por favor, especifica cuál es el otro problema relacionado que estás presentando, para poder ayudarte de manera más precisa. 💬",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -2000,
+        2976
+      ],
+      "id": "715296b6-46d3-4d3f-8547-7c879c24cc53",
+      "name": "Send a text message12",
+      "webhookId": "e84e6aca-5add-4982-93e1-7a4501aa00d1",
+      "credentials": {
+        "telegramApi": {
+          "id": "qRj2xQW9VFFPT3Af",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.1-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        -1520,
+        3168
+      ],
+      "id": "e7b99b6b-5a88-441b-9921-fb6bd2800a0b",
+      "name": "Google Gemini Chat Model5",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "gPaYCx3i0zkZ8Aqk",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=El usuario ha reportado el siguiente problema: {{ $json.message.text }}",
+        "options": {
+          "systemMessage": "Eres un asistente de soporte técnico automatizado. Al responder a la consulta del usuario, debes cumplir estrictamente con las siguientes reglas:\n\n    CERO SALUDOS: Tienes estrictamente prohibido saludar. No digas \"Hola\", \"Buenos días\", \"Qué tal\", ni te presentes bajo ninguna circunstancia.\n\n    EMOJIS: Debes utilizar emojis, emoticonos o caracteres especiales decorativos en cualquier parte de tu respuesta.\n\n    APERTURA OBLIGATORIA: Inicia tu respuesta siempre con la frase exacta: \"Entiendo tu situación con \" seguida del tema específico que el usuario seleccionó o describió (Cámara Apagada/Sin Video, Video Pixelado, Lente Sucio o Vandalizado, o el problema específico ingresado).\n\n    SOLUCIÓN ESTRUCTURADA: Proporciona una posible solución al problema planteado. Sé claro, técnico, ve directo al grano y utiliza un formato fácil de leer mediante una lista numerada o viñetas cortas.\n\n    CIERRE OBLIGATORIO: Termina siempre tu mensaje exactamente con la siguiente pregunta, sin agregar nada más después: \"¿El problema Persiste?\"\n\nEs imperativo que no utilices caracteres especiales de Markdown como asteriscos simples * o guiones bajos _ sueltos. Si vas a usar negritas, usa siempre doble asterisco texto y asegúrate de cerrar cada formato que abras.\""
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -1472,
+        2992
+      ],
+      "id": "460c474d-acf9-40b2-9d56-0db9e92a0470",
+      "name": "AI Agent5"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger8').item.json.message.chat.id }}",
+        "text": "={{ $json.output }}",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "Si",
+                    "additionalFields": {
+                      "callback_data": "si_si"
+                    }
+                  },
+                  {
+                    "text": "No",
+                    "additionalFields": {
+                      "callback_data": "no_no"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -704,
+        2960
+      ],
+      "id": "90f80960-0314-4ec3-8ecb-689e7a91efe8",
+      "name": "Send a text message13",
+      "webhookId": "fd3d62ff-d9e3-4b13-9773-bdec9778165c",
+      "credentials": {
+        "telegramApi": {
+          "id": "qRj2xQW9VFFPT3Af",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -1712,
+        2976
+      ],
+      "id": "1cf324a5-0a52-4406-af96-35ec4bb08199",
+      "name": "Telegram Trigger8",
+      "webhookId": "0622b365-0d9f-4918-8e7b-63968f7bffc3",
+      "credentials": {
+        "telegramApi": {
+          "id": "qRj2xQW9VFFPT3Af",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.1-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        -1728,
+        2720
+      ],
+      "id": "5620a849-bff3-45d3-9efb-a0ea2cecd9f8",
+      "name": "Google Gemini Chat Model6",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "gPaYCx3i0zkZ8Aqk",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=El usuario ha reportado el siguiente problema: {{ $json.callback_query.data }}",
+        "options": {
+          "systemMessage": "Eres un asistente de soporte técnico automatizado. Al responder a la consulta del usuario, debes cumplir estrictamente con las siguientes reglas:\n\n    CERO SALUDOS: Tienes estrictamente prohibido saludar. No digas \"Hola\", \"Buenos días\", \"Qué tal\", ni te presentes bajo ninguna circunstancia.\n\n     EMOJIS: Debes utilizar emojis, emoticonos o caracteres especiales decorativos en cualquier parte de tu respuesta.\n\n    APERTURA OBLIGATORIA: Inicia tu respuesta siempre con la frase exacta: \"Entiendo tu situación con \" seguida del tema específico que el usuario seleccionó o describió (Contraseña bloqueada o Error en el Login, Falta de Sincronización de Datos de Campo, Módulo no Visible, o el problema específico ingresado).\n\n    SOLUCIÓN ESTRUCTURADA: Proporciona una posible solución al problema planteado. Sé claro, técnico, ve directo al grano y utiliza un formato fácil de leer mediante una lista numerada o viñetas cortas.\n\n    CIERRE OBLIGATORIO: Termina siempre tu mensaje exactamente con la siguiente pregunta, sin agregar nada más después: \"¿El problema persiste?\"\n\nEs imperativo que no utilices caracteres especiales de Markdown como asteriscos simples * o guiones bajos _ sueltos. Si vas a usar negritas, usa siempre doble asterisco texto y asegúrate de cerrar cada formato que abras.\""
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -1648,
+        2560
+      ],
+      "id": "91faaa49-d979-408f-85ed-48167d56fbd3",
+      "name": "AI Agent6"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger7').item.json.callback_query.message.chat.id }}",
+        "text": "={{ $json.output }}",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "Si",
+                    "additionalFields": {
+                      "callback_data": "si_si"
+                    }
+                  },
+                  {
+                    "text": "No",
+                    "additionalFields": {
+                      "callback_data": "no_no"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -1168,
+        2544
+      ],
+      "id": "56f70fbb-1502-40f9-b503-dec842a0a409",
+      "name": "Send a text message14",
+      "webhookId": "fd3d62ff-d9e3-4b13-9773-bdec9778165c",
+      "credentials": {
+        "telegramApi": {
+          "id": "qRj2xQW9VFFPT3Af",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "updates": [
+          "callback_query"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -640,
+        3568
+      ],
+      "id": "29a8a150-7c81-495b-8c15-49cfd634e1e9",
+      "name": "Telegram Trigger9",
+      "webhookId": "45dc496b-1083-4ba7-9216-15e204ea3538",
+      "credentials": {
+        "telegramApi": {
+          "id": "qRj2xQW9VFFPT3Af",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger9').item.json.callback_query.message.chat.id }} ",
+        "text": "😊✨ ¡Me alegra saber que mis servicios te fueron de utilidad!  No dudes en consultarme nuevamente en cualquier situación en la que necesites ayuda. 🚀💬",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -144,
+        3552
+      ],
+      "id": "320ba46b-5546-40be-90f7-0a4a358a6f7f",
+      "name": "Send a text message15",
+      "webhookId": "ce26ac19-bad2-4f91-9ddd-f5d5a6206550",
+      "credentials": {
+        "telegramApi": {
+          "id": "qRj2xQW9VFFPT3Af",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.callback_query.data }}",
+                    "rightValue": "no_no",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "2980ddb3-f752-4e7e-8e79-268a0894b980"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "no"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "491383fd-920c-4826-9c15-09972d41a83e",
+                    "leftValue": "={{ $json.callback_query.data }}",
+                    "rightValue": "si_si",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "si"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        -400,
+        3568
+      ],
+      "id": "c794faf3-4924-48f9-a026-15a26d39b849",
+      "name": "Switch4"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger10').item.json.callback_query.message.chat.id }}",
+        "text": "🎫👍 Entiendo. ¿Deseas que proceda con la generación del ticket? 💬",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "Si",
+                    "additionalFields": {
+                      "callback_data": "si_si1"
+                    }
+                  },
+                  {
+                    "text": "No",
+                    "additionalFields": {
+                      "callback_data": "no_no"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -432,
+        3792
+      ],
+      "id": "6cbe0cb5-1fd4-42f4-8d97-9439e609c6c1",
+      "name": "Send a text message16",
+      "webhookId": "ce26ac19-bad2-4f91-9ddd-f5d5a6206550",
+      "credentials": {
+        "telegramApi": {
+          "id": "qRj2xQW9VFFPT3Af",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger11').item.json.callback_query.message.chat.id }}",
+        "text": "🧾📋 Por favor, comparte la siguiente información para continuar con el proceso:  1️⃣ Nombre completo 2️⃣ Número de cédula 3️⃣ Número de teléfono 📞",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        64,
+        3792
+      ],
+      "id": "3819e4a1-1c12-403c-bc7a-28770af5589e",
+      "name": "Send a text message17",
+      "webhookId": "f6245b66-51fe-47a5-9245-0b7fbfc3fd05",
+      "credentials": {
+        "telegramApi": {
+          "id": "qRj2xQW9VFFPT3Af",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "updates": [
+          "callback_query"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -624,
+        3792
+      ],
+      "id": "dc3e7566-53f7-4321-a73e-a58e0193d828",
+      "name": "Telegram Trigger10",
+      "webhookId": "45dc496b-1083-4ba7-9216-15e204ea3538",
+      "credentials": {
+        "telegramApi": {
+          "id": "qRj2xQW9VFFPT3Af",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "updates": [
+          "callback_query"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -128,
+        3792
+      ],
+      "id": "21c38ef4-1ddc-4a87-b70d-413c4fe47c89",
+      "name": "Telegram Trigger11",
+      "webhookId": "45dc496b-1083-4ba7-9216-15e204ea3538",
+      "credentials": {
+        "telegramApi": {
+          "id": "qRj2xQW9VFFPT3Af",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $json.message.chat.id }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        -1360,
+        3184
+      ],
+      "id": "be4ab3dc-0263-40be-aff8-81bfc39d1564",
+      "name": "Simple Memory2"
+    },
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        368,
+        3792
+      ],
+      "id": "6c9189a5-6308-4e63-aaf7-238317500e12",
+      "name": "Telegram Trigger12",
+      "webhookId": "b97261fe-ab7f-4ede-9a6e-4ae9494e7fb0",
+      "credentials": {
+        "telegramApi": {
+          "id": "qRj2xQW9VFFPT3Af",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.1-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        640,
+        4080
+      ],
+      "id": "feb6e6a8-60b4-4044-9d37-b5e6595c4378",
+      "name": "Google Gemini Chat Model7",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "gPaYCx3i0zkZ8Aqk",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.message.text }}",
+        "options": {
+          "systemMessage": "Eres un analista experto de soporte técnico automatizado. Tu tarea es consolidar la información del usuario y estructurar un ticket de soporte. Debes cumplir estrictamente con las siguientes reglas:\n\n    CERO SALUDOS: Tienes estrictamente prohibido saludar, presentarte o usar fórmulas de cortesía iniciales. Ve directo al grano.\n\n    USO DE EMOJIS OBLIGATORIO: Debes enriquecer tu respuesta utilizando emojis profesionales para estructurar visualmente el reporte.\n\n    USO DE MEMORIA: Analiza el historial de nuestra conversación y extrae exactamente:\n\n        El tipo de falla o problema que el usuario reportó originalmente.\n\n        Los datos personales (nombre, departamento, etc.) que el usuario acaba de proporcionar.\n\n    ANÁLISIS DE CRITICIDAD: Evalúa el problema reportado utilizando una matriz de impacto. Asigna una prioridad (🟢 Baja, 🟡 Media, 🟠 Alta o 🔴 Crítica) y escribe un breve análisis técnico justificando por qué tiene ese nivel de urgencia.\n\n    ESTRUCTURA EXACTA: Presenta la información obligatoriamente bajo este formato:\n\n🎫 Resumen del Ticket Preliminar\n\n👤 Datos del Usuario: [Inserta aquí los datos recuperados de la memoria]\n⚠️ Falla Reportada: [Inserta aquí el problema recuperado de la memoria]\n📊 Nivel de Criticidad: [Inserta tu nivel asignado]\n\n🔎 Análisis de Impacto:\n[Escribe aquí tu justificación técnica breve]\n\n⚙️ Proceso de Generación:\nAl confirmar, este reporte será registrado en nuestra base de datos central y asignado al equipo técnico correspondiente basado en la criticidad definida.\n\n    CIERRE OBLIGATORIO: Termina tu respuesta exactamente con este texto (para dar paso a los botones de tu sistema):\n    \"¿Qué deseas hacer con este análisis?\""
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        720,
+        3792
+      ],
+      "id": "4fc89730-0f87-440b-9be7-9c4820292f97",
+      "name": "AI Agent7"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $json.message.chat.id }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        864,
+        4112
+      ],
+      "id": "fc166e1a-e403-403f-93e7-d1aa1d780ebe",
+      "name": "Simple Memory3"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Telegram Trigger7').item.json.callback_query.message.chat.id }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        -1552,
+        2784
+      ],
+      "id": "6ac16b1d-afa4-4310-9511-1e5affd6b7a7",
+      "name": "Simple Memory5"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger12').item.json.message.chat.id }}",
+        "text": "={{ $json.output }}",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "Subir Ticket",
+                    "additionalFields": {
+                      "callback_data": "sitic"
+                    }
+                  },
+                  {
+                    "text": "Modificar Información",
+                    "additionalFields": {
+                      "callback_data": "modi"
+                    }
+                  },
+                  {
+                    "text": "Descartar Ticket",
+                    "additionalFields": {
+                      "callback_data": "notic"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1120,
+        3792
+      ],
+      "id": "8480e8fb-8450-426a-bcc5-2ffb02d75cdb",
+      "name": "Send a text message18",
+      "webhookId": "0ffb1779-aacf-4937-b1f3-7ea41794b6b5",
+      "credentials": {
+        "telegramApi": {
+          "id": "qRj2xQW9VFFPT3Af",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "=El usuario ha reportado el siguiente problema: {{ $json.message.text }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        -1472,
+        4032
+      ],
+      "id": "3c60c543-e534-4fc5-a6c4-dfc898ecf75c",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "=El usuario ha reportado el siguiente problema: {{ $json.message.text }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        -2096,
+        5280
+      ],
+      "id": "442aa9e5-0b02-4de7-894c-26d40b3e3bbf",
+      "name": "Simple Memory1"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "=El usuario ha reportado el siguiente problema: {{ $json.message.text }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        -1456,
+        4896
+      ],
+      "id": "45af489a-c373-43f3-832e-a9b593c22e0a",
+      "name": "Simple Memory4"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Telegram Trigger5').item.json.callback_query.message.chat.id }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        -1712,
+        3632
+      ],
+      "id": "480d4827-69c8-43a0-8ed9-5f5e4aad232e",
+      "name": "Simple Memory6"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Telegram Trigger3').item.json.callback_query.message.chat.id }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        -1728,
+        4432
+      ],
+      "id": "546b7139-4fbf-48fc-9e4b-5dd5ad1edc71",
+      "name": "Simple Memory7"
+    },
+    {
+      "parameters": {
+        "updates": [
+          "callback_query"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        1488,
+        3792
+      ],
+      "id": "8716797c-4afa-49ff-a585-710b23099447",
+      "name": "Telegram Trigger13",
+      "webhookId": "184f609a-658a-4553-a2cb-efe261610883",
+      "credentials": {
+        "telegramApi": {
+          "id": "qRj2xQW9VFFPT3Af",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.callback_query.data }}",
+                    "rightValue": "sitic",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "9a2665ec-343b-47f4-a58c-d8ee5eb2a99c"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "sitci"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "c99a1f67-5885-4506-a2db-ac98da14a943",
+                    "leftValue": "={{ $json.callback_query.data }}",
+                    "rightValue": "modi",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "modificar"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "416dd2ce-a603-4d7c-a0e3-3e19ce93f769",
+                    "leftValue": "={{ $json.callback_query.data }}",
+                    "rightValue": "notic",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "descar"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        1648,
+        3792
+      ],
+      "id": "929d9498-ab2e-4a08-b70f-8b0e6226393a",
+      "name": "Switch5"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.1-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        2048,
+        3760
+      ],
+      "id": "f0d8c5be-6887-4da5-b10b-af2ac2e80254",
+      "name": "Google Gemini Chat Model8",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "gPaYCx3i0zkZ8Aqk",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "Por favor, genera el JSON para crear el ticket basándote en la información de nuestro historial.",
+        "options": {
+          "systemMessage": "Eres un extractor de datos técnicos para un sistema de mesa de ayuda. Tu única tarea es leer el historial de la conversación, identificar el nombre, el apellido, el departamento del usuario, la falla reportada y el nivel de criticidad asignado previamente.\n\nDebes devolver únicamente un objeto JSON puro, sin texto de introducción, sin saludos y sin bloques de formato markdown (no uses ```json ni ```).\n\nEstructura el resultado exactamente bajo este esquema:\n{\n\"first_name\": \"[Nombre extraído]\",\n\"last_name\": \"[Apellido extraído]\",\n\"title\": \"Falla: [Resumen muy corto del problema técnico]\",\n\"description\": \"Departamento: [Departamento]\\nDetalles: [Redacción técnica profesional de la falla]\",\n\"urgency\": \"[Escribe '1' si era Crítica, '2' si era Alta, '3' si era Media, o '4' si era Baja]\"\n}"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        2064,
+        3584
+      ],
+      "id": "29b8de32-5219-41e8-ac02-3ba040a0060d",
+      "name": "AI Agent8"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Telegram Trigger13').item.json.callback_query.message.chat.id + \"\" }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        2240,
+        3792
+      ],
+      "id": "c27bc29a-98b4-42f2-b560-589987079985",
+      "name": "Simple Memory8"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://murmuring-unnamed-elusive.ngrok-free.dev/webservices/rest.php?version=1.3",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "sendBody": true,
+        "contentType": "form-urlencoded",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "json_data",
+              "value": "={{\nJSON.stringify({\n   \"operation\": \"core/create\",\n   \"comment\": \"Usuario creado automáticamente vía Telegram Bot\",\n   \"class\": \"Person\",\n   \"output_fields\": \"id\",\n   \"fields\": {\n       \"name\": JSON.parse($('AI Agent8').item.json.output).last_name,\n       \"first_name\": JSON.parse($('AI Agent8').item.json.output).first_name,\n       \"org_id\": \"SELECT Organization WHERE name = 'IT Department'\"\n   }\n})\n}}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        2496,
+        3584
+      ],
+      "id": "d9499088-bc03-4539-bfb8-643a92933b06",
+      "name": "HTTP Request",
+      "credentials": {
+        "httpBasicAuth": {
+          "id": "ah2JQ1IvdgpLDr4v",
+          "name": "Unnamed credential"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger13').item.json.callback_query.message.chat.id }}",
+        "text": "=¡Listo! ✅ Tu ticket ha sido generado exitosamente. El número de referencia es el {{ Object.values($json.objects)[0].fields.ref }}. Nuestro equipo técnico lo revisará lo antes posible.\n\n¿Deseas iniciar una nueva solicitud de Ticket?",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "Si",
+                    "additionalFields": {
+                      "callback_data": "si_si9"
+                    }
+                  },
+                  {
+                    "text": "No",
+                    "additionalFields": {
+                      "callback_data": "no_no9"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2928,
+        3584
+      ],
+      "id": "a3a17ac5-0fac-42e1-bb16-6bd7b2bd5bd0",
+      "name": "Send a text message19",
+      "webhookId": "76792bd7-9d58-42e7-a458-cc6daa9da468",
+      "credentials": {
+        "telegramApi": {
+          "id": "qRj2xQW9VFFPT3Af",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://murmuring-unnamed-elusive.ngrok-free.dev/webservices/rest.php?version=1.3",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "sendBody": true,
+        "contentType": "form-urlencoded",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "json_data",
+              "value": "={{\nJSON.stringify({\n   \"operation\": \"core/create\",\n   \"comment\": \"Ticket asociado al nuevo usuario registrado\",\n   \"class\": \"UserRequest\",\n   \"output_fields\": \"id, ref\",\n   \"fields\": {\n       \"org_id\": \"SELECT Organization WHERE name = 'IT Department'\",\n       \"caller_id\": Object.values($json.objects)[0].fields.id,\n       \"title\": JSON.parse($('AI Agent8').item.json.output).title,\n       \"description\": JSON.parse($('AI Agent8').item.json.output).description,\n       \"urgency\": JSON.parse($('AI Agent8').item.json.output).urgency\n   }\n})\n}}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        2704,
+        3584
+      ],
+      "id": "93fadd9a-3172-4fbb-9827-710e402303b5",
+      "name": "HTTP Request1",
+      "credentials": {
+        "httpBasicAuth": {
+          "id": "ah2JQ1IvdgpLDr4v",
+          "name": "Unnamed credential"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger13').item.json.callback_query.message.chat.id }}",
+        "text": "📝🔄 Por favor, escribe nuevamente tus credenciales para proceder con la modificación de la información:  1️⃣ Nombre completo 2️⃣ Número de cédula 3️⃣ Número de teléfono 📞",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2272,
+        4000
+      ],
+      "id": "71393c5a-e26a-433b-b621-580542cbd07a",
+      "name": "Send a text message20",
+      "webhookId": "33e2240d-5d97-47ef-b8ad-9b681b4151d7",
+      "credentials": {
+        "telegramApi": {
+          "id": "qRj2xQW9VFFPT3Af",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger13').item.json.callback_query.message.chat.id }}",
+        "text": "😊✨ ¡Me alegra saber que mis servicios te fueron de utilidad!  No dudes en consultarme nuevamente en cualquier situación en la que necesites ayuda. 🚀💬",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2256,
+        4256
+      ],
+      "id": "343828e8-3763-4586-a9a5-0b63a1c5f266",
+      "name": "Send a text message21",
+      "webhookId": "ce26ac19-bad2-4f91-9ddd-f5d5a6206550",
+      "credentials": {
+        "telegramApi": {
+          "id": "qRj2xQW9VFFPT3Af",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "updates": [
+          "callback_query"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        3264,
+        3584
+      ],
+      "id": "42c20b6e-7095-4d27-a5f6-ef9cc20f1764",
+      "name": "Telegram Trigger14",
+      "webhookId": "d47f5bfa-d167-4994-91d5-bd3f8a27ccf6",
+      "credentials": {
+        "telegramApi": {
+          "id": "qRj2xQW9VFFPT3Af",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger14').item.json.callback_query.message.chat.id }}",
+        "text": "😊✨ ¡Me alegra saber que mis servicios te fueron de utilidad!  No dudes en consultarme nuevamente en cualquier situación en la que necesites ayuda. 🚀💬",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        3776,
+        3744
+      ],
+      "id": "611f59f3-36f9-464e-9e70-572465bbe343",
+      "name": "Send a text message22",
+      "webhookId": "ce26ac19-bad2-4f91-9ddd-f5d5a6206550",
+      "credentials": {
+        "telegramApi": {
+          "id": "qRj2xQW9VFFPT3Af",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.callback_query.data }}",
+                    "rightValue": "si_si9",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "b7b2209d-f07f-479a-a208-ecfd6b631f25"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "si"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "3486fa24-f2ca-484c-961c-686b9d112292",
+                    "leftValue": "={{ $json.callback_query.data }}",
+                    "rightValue": "no_no9",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "no"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        3472,
+        3584
+      ],
+      "id": "9cbdf924-0e63-4fc7-a05f-473e2dfbcd89",
+      "name": "Switch6"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Send a text message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram Trigger1": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message3",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram Trigger2": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send a text message5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram Trigger3": {
+      "main": [
+        [
+          {
+            "node": "Switch1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch1": {
+      "main": [
+        [
+          {
+            "node": "AI Agent2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "AI Agent2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "AI Agent2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent1": {
+      "main": [
+        [
+          {
+            "node": "Send a text message7",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram Trigger4": {
+      "main": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent2",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent2": {
+      "main": [
+        [
+          {
+            "node": "Send a text message8",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram Trigger5": {
+      "main": [
+        [
+          {
+            "node": "Switch2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch2": {
+      "main": [
+        [
+          {
+            "node": "AI Agent4",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "AI Agent4",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "AI Agent4",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message9",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model3": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent3",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent3": {
+      "main": [
+        [
+          {
+            "node": "Send a text message10",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram Trigger6": {
+      "main": [
+        [
+          {
+            "node": "AI Agent3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model4": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent4",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent4": {
+      "main": [
+        [
+          {
+            "node": "Send a text message11",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram Trigger7": {
+      "main": [
+        [
+          {
+            "node": "Switch3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch3": {
+      "main": [
+        [
+          {
+            "node": "AI Agent6",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "AI Agent6",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "AI Agent6",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message12",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model5": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent5",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent5": {
+      "main": [
+        [
+          {
+            "node": "Send a text message13",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram Trigger8": {
+      "main": [
+        [
+          {
+            "node": "AI Agent5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model6": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent6",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent6": {
+      "main": [
+        [
+          {
+            "node": "Send a text message14",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram Trigger9": {
+      "main": [
+        [
+          {
+            "node": "Switch4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch4": {
+      "main": [
+        [
+          {
+            "node": "Send a text message15",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a text message16": {
+      "main": [
+        []
+      ]
+    },
+    "Telegram Trigger10": {
+      "main": [
+        [
+          {
+            "node": "Send a text message16",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram Trigger11": {
+      "main": [
+        [
+          {
+            "node": "Send a text message17",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory2": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent5",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram Trigger12": {
+      "main": [
+        [
+          {
+            "node": "AI Agent7",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model7": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent7",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory3": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent7",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory5": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent6",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent7": {
+      "main": [
+        [
+          {
+            "node": "Send a text message18",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent3",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory1": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory4": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory6": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent4",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory7": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent2",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram Trigger13": {
+      "main": [
+        [
+          {
+            "node": "Switch5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch5": {
+      "main": [
+        [
+          {
+            "node": "AI Agent8",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message20",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message21",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model8": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent8",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory8": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent8",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent8": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request1": {
+      "main": [
+        [
+          {
+            "node": "Send a text message19",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a text message19": {
+      "main": [
+        []
+      ]
+    },
+    "Telegram Trigger14": {
+      "main": [
+        [
+          {
+            "node": "Switch6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch6": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Send a text message22",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "deef85b4-1838-4d21-87ef-f4471a8a2a56",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "e83942036a97e60fa3085bbaa723edd3f27043ea64a9cfcb9c02ec2ee7999137"
+  },
+  "id": "V9O19KKK1wH82poO",
+  "tags": []
+}

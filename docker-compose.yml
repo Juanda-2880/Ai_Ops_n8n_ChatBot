@@ -1,0 +1,57 @@
+services:
+  itop-db:
+    image: mariadb:10.5
+    container_name: itop-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password_segura
+      MYSQL_DATABASE: itop_db
+      MYSQL_USER: itop_user
+      MYSQL_PASSWORD: itop_password
+    volumes:
+      - aiops-n8n_db_data:/var/lib/mysql
+      - ./BackupItop_20-05-2026.sql:/docker-entrypoint-initdb.d/BackupItop_20-05-2026.sql
+    networks:
+      aiops-net:
+        aliases:
+          - AiOps
+
+  itop-web:
+    image: vbkunin/itop:latest
+    container_name: itop-web
+    restart: unless-stopped
+    depends_on:
+      - itop-db
+    ports:
+      - "8080:80"
+    volumes:
+      - aiops-n8n_itop_data:/var/www/html/conf
+    networks:
+      - aiops-net
+
+  n8n:
+    image: docker.n8n.io/n8nio/n8n
+    container_name: aiops_n8n
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    environment:
+      - N8N_HOST=localhost
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=http
+      - NODE_ENV=production
+      - WEBHOOK_URL=https://murmuring-unnamed-elusive.ngrok-free.dev
+      - GENERIC_TIMEZONE=America/Bogota
+    volumes:
+      - n8n_data:/home/node/.n8n
+    networks:
+      - aiops-net
+
+volumes:
+  aiops-n8n_db_data:
+  aiops-n8n_itop_data:
+  n8n_data:
+
+networks:
+  aiops-net:
+    driver: bridge

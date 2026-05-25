@@ -1,4 +1,4 @@
-# 🤖🦉 AiOps n8n ChatBot: Vigia
+#  AiOps n8n ChatBot: Vigia
 
 ![n8n](https://img.shields.io/badge/n8n-FF6D5A?style=for-the-badge&logo=n8n&logoColor=white)
 ![Telegram](https://img.shields.io/badge/Telegram-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white)
@@ -6,11 +6,11 @@
 ![iTop](https://img.shields.io/badge/iTop-005571?style=for-the-badge&logo=itop&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 
-## 📖 Descripción del Proyecto
+##  Descripción del Proyecto
 
 **Vigia** es un Asistente Virtual Inteligente diseñado para optimizar y automatizar el soporte técnico de Nivel 1 (L1) en sistemas de seguridad. Impulsado por flujos de trabajo avanzados de **n8n**, inteligencia artificial de **Google Gemini** y el sistema de gestión de servicios **iTop**, Vigia interactúa con los usuarios a través de **Telegram** para diagnosticar, solucionar y escalar incidentes de manera autónoma y conversacional.
 
-## 🚀 ¿Por qué es una Excelente Adición de Valor?
+##  ¿Por qué es una Excelente Adición de Valor?
 
 La implementación de este sistema de **AiOps (Inteligencia Artificial para Operaciones de TI)** transforma radicalmente la gestión de incidentes y el soporte operativo corporativo:
 
@@ -20,29 +20,30 @@ La implementación de este sistema de **AiOps (Inteligencia Artificial para Oper
 - **Consistencia y Calidad:** Se estandariza la recolección de información. Los técnicos humanos reciben tickets con descripciones técnicas precisas, categorización y urgencia ya definidas por la IA.
 - **Arquitectura Ágil y Escalable:** Gracias a la orquestación con n8n y la contenerización con Docker, es sumamente sencillo integrar nuevos canales (como Slack o WhatsApp), otras plataformas de ITSM o actualizar los modelos de IA en el futuro.
 
-## 📐 Arquitectura y Diagramas
+##  Arquitectura y Diagramas
 
 A continuación se presenta el diseño arquitectónico y el flujo lógico del sistema.
 
-_(Reemplaza las rutas de las imágenes con las generadas para el proyecto)_
 
-<!-- ESPACIO PARA IMAGEN DEL DIAGRAMA 1 -->
+<img width="5083" height="6420" alt="Diagrama AiOps(1)" src="https://github.com/user-attachments/assets/be6f158a-2213-4fcc-a1ef-a24329beb9ee" />
+
+
 <div align="center">
-  <img src="ruta/a/tu/diagrama_arquitectura.png" alt="Diagrama de Arquitectura AiOps" width="800"/>
   <br/>
   <em>Diagrama 1: Arquitectura General del Sistema AiOps</em>
 </div>
 
 <br/>
 
-<!-- ESPACIO PARA IMAGEN DEL DIAGRAMA 2 -->
+<img width="1649" height="716" alt="image" src="https://github.com/user-attachments/assets/61121e30-8e1c-420d-8c0d-5990a59985ed" />
+
+
 <div align="center">
-  <img src="ruta/a/tu/diagrama_flujo.png" alt="Diagrama de Flujo de n8n" width="800"/>
   <br/>
   <em>Diagrama 2: Flujo de Trabajo y Orquestación de Agentes en n8n</em>
 </div>
 
-## ⚙️ ¿Cómo Funciona el Ecosistema?
+##  ¿Cómo Funciona el Ecosistema?
 
 El proyecto sigue un flujo orquestado de principio a fin, combinando automatización e IA:
 
@@ -55,8 +56,8 @@ El proyecto sigue un flujo orquestado de principio a fin, combinando automatizac
 2. **Diagnóstico con IA:** Basado en la categoría y la descripción del usuario, n8n invoca agentes de IA (Google Gemini vía Langchain) que interpretan el problema y proveen pasos técnicos estructurados y amigables para solucionarlo localmente.
 
 3. **Validación Conversacional:** El bot pregunta si la solución fue efectiva:
-   - Si se resuelve ✅: El flujo se cierra de forma exitosa.
-   - Si el error persiste ❌: El bot solicita datos básicos de contacto (Nombre, Cédula, Teléfono).
+   - Si se resuelve : El flujo se cierra de forma exitosa.
+   - Si el error persiste : El bot solicita datos básicos de contacto (Nombre, Cédula, Teléfono).
 
 4. **Análisis, Extracción y Resumen (IA Analítica):** Un agente especializado de IA lee todo el historial del chat. Evalúa la criticidad del incidente original, genera una justificación técnica y construye un resumen estructurado (JSON) que consolida toda la información.
 
@@ -65,7 +66,7 @@ El proyecto sigue un flujo orquestado de principio a fin, combinando automatizac
    - Se genera el ticket de soporte técnico (UserRequest) asignado a la organización y con la urgencia calculada por la IA.
    - El bot responde al usuario en Telegram entregándole el número de referencia oficial del ticket.
 
-## 🛠️ Tecnologías y Componentes
+##  Tecnologías y Componentes
 
 - **n8n:** Motor de automatización visual basado en nodos y orquestador del flujo.
 - **Telegram Bot API:** Interfaz frontend conversacional.
@@ -74,7 +75,7 @@ El proyecto sigue un flujo orquestado de principio a fin, combinando automatizac
 - **MariaDB:** Base de datos relacional que almacena toda la información de iTop.
 - **Docker & Docker Compose:** Infraestructura contenerizada que permite un despliegue unificado y predecible de los servicios.
 
-## 💻 Instalación y Despliegue
+##  Instalación y Despliegue
 
 El proyecto está diseñado para ser desplegado fácilmente utilizando Docker Compose.
 
